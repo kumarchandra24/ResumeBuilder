@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResumeSpark AI | Smart Resume Studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#17223b;--text:#edf3ff;--muted:#a8b5cc;--line:#34425f;--accent:#8b7cff;--teal:#45d6c5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}.top{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.logo{font-size:22px;font-weight:bold}.logo span{color:var(--teal)}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#ffffff10;color:var(--text);font-weight:bold}.primary{background:var(--accent);border:0}.wrap{max-width:1200px;margin:30px auto;padding:0 20px}.hero{margin-bottom:24px}.hero h1{font-size:clamp(30px,5vw,48px);margin:8px 0}.hero p,.muted{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.head{padding:16px 20px;border-bottom:1px solid var(--line);font-weight:bold}.body{padding:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}label{font-size:12px;color:var(--muted)}input,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#0b1428;color:var(--text);font:inherit}textarea{min-height:85px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.paper{background:white;color:#26324a;margin:16px;padding:28px;min-height:570px;font-family:Arial,sans-serif}.paper h1{margin:0 0 6px;font-size:27px}.paper h3{color:#695bd1;border-bottom:1px solid #ddd;padding-bottom:5px;margin:20px 0 8px}.paper p{line-height:1.5;white-space:pre-wrap}.paper .contact{color:#64718a;font-size:13px;border-bottom:2px solid #8b7cff;padding:8px 0}.status{margin-top:12px;color:var(--teal);font-size:13px}@media(max-width:800px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">Resume<span>Spark</span></div><button class="primary" id="exportBtn">Export PDF / Print</button></header>
+<main class="wrap">
+<section class="hero"><p style="color:var(--teal);font-weight:bold;letter-spacing:2px">SMART RESUME STUDIO</p><h1>Build a resume that opens new doors.</h1><p>Enter your details and see your professional resume update instantly. Save your resume to the connected backend when it is configured.</p></section>
+<section class="grid">
+<div class="panel"><div class="head">Resume details</div><div class="body"><div class="fields">
+<div class="field"><label>Full name</label><input id="name" placeholder="Your full name"></div>
+<div class="field"><label>Professional title</label><input id="role" placeholder="e.g. Web Developer"></div>
+<div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div>
+<div class="field"><label>Phone</label><input id="phone" placeholder="+91 ..."></div>
+<div class="field full"><label>Location</label><input id="location" placeholder="City, Country"></div>
+<div class="field full"><label>LinkedIn / Portfolio</label><input id="linkedin" placeholder="linkedin.com/in/yourname"></div>
+<div class="field full"><label>Professional summary</label><textarea id="summary" placeholder="Write a short professional introduction..."></textarea></div>
+<div class="field full"><label>Experience</label><textarea id="experience" placeholder="Job title | Company | Dates&#10;Describe your responsibilities and achievements..."></textarea></div>
+<div class="field full"><label>Education</label><textarea id="education" placeholder="Degree | Institution | Year"></textarea></div>
+<div class="field full"><label>Projects</label><textarea id="projects" placeholder="Project name | Technologies&#10;Describe what you built..."></textarea></div>
+<div class="field full"><label>Skills (comma separated)</label><textarea id="skills" placeholder="HTML, CSS, JavaScript, Python..."></textarea></div>
+</div><div class="actions"><button class="primary" id="saveBtn">Save resume</button><button id="sampleBtn">Load sample</button><button id="clearBtn">Clear form</button></div><div class="status" id="status" role="status"></div></div></div>
+<div class="panel"><div class="head">Live resume preview</div><article class="paper" id="preview"><h1>Your Name</h1><div class="contact">Email • Phone • Location</div><h3>PROFILE</h3><p>Add your professional summary.</p></article></div>
+</section>
+</main>
+<script>
+const ids=['name','role','email','phone','location','linkedin','summary','experience','education','projects','skills'];
+const $=id=>document.getElementById(id);
+function data(){return Object.fromEntries(ids.map(id=>[id,$(id).value.trim()]));}
+function safe(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function section(title,value){return value?'<h3>'+title+'</h3><p>'+safe(value)+'</p>':'';}
+function render(){const d=data();$('preview').innerHTML='<h1>'+safe(d.name||'Your Name')+'</h1><div class="contact">'+[d.role,d.email,d.phone,d.location,d.linkedin].filter(Boolean).map(safe).join(' · ')+'</div>'+section('PROFILE',d.summary)+section('EXPERIENCE',d.experience)+section('EDUCATION',d.education)+section('PROJECTS',d.projects)+section('SKILLS',d.skills);}
+ids.forEach(id=>$(id).addEventListener('input',render));
+$('sampleBtn').onclick=()=>{const sample={name:'Aarav Sharma',role:'Computer Science Student | Aspiring Developer',email:'aarav@example.com',phone:'+91 98765 43210',location:'Chennai, India',linkedin:'linkedin.com/in/aaravsharma',summary:'Motivated computer science student with a strong foundation in web development and problem solving.',experience:'Web Development Intern | BrightTech Solutions | May–July 2025\nBuilt responsive web pages and improved usability.',education:'B.Tech Computer Science | ABC Institute of Technology | 2022–2026',projects:'Smart Queue Management System | HTML, CSS, JavaScript\nCreated a queue tracking dashboard.',skills:'HTML, CSS, JavaScript, Python, SQL'};ids.forEach(id=>$(id).value=sample[id]||'');render();$('status').textContent='Sample details loaded.';};
+$('clearBtn').onclick=()=>{ids.forEach(id=>$(id).value='');render();$('status').textContent='Form cleared.';};
+$('exportBtn').onclick=()=>window.print();
+$('saveBtn').onclick=async()=>{const d=data();if(!d.name){$('status').textContent='Please enter your name before saving.';return;}try{const response=await fetch('/api/resumes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:d.name,resume_data:d})});if(!response.ok)throw new Error('Server returned '+response.status);$('status').textContent='Resume saved successfully.';}catch(err){$('status').textContent='Could not save: '+err.message+'. Make sure the backend and Supabase are configured.';}};
+render();
+</script>
+</body>
+</html>
